@@ -1,4 +1,4 @@
--- Run fixtures/seed.sql first, then run this whole file.
+-- Error codes: 23505 = unique, 23514 = check, 23503 = foreign key, 23001 = restrict (delete blocked)
 
 CREATE OR REPLACE FUNCTION expect_error(label text, stmt text, expected_state text)
 RETURNS void AS $$
@@ -96,11 +96,11 @@ $q$, '23503');
 
 SELECT expect_error('R5 internship with children cannot be deleted', $q$
     DELETE FROM internship WHERE title = 'SQL Internship'
-$q$, '23503');
+$q$, '23001');
 
 SELECT expect_error('R5 domain with internships cannot be deleted', $q$
     DELETE FROM domain WHERE name = 'SQL'
-$q$, '23503');
+$q$, '23001');
 
 -- Status lists
 SELECT expect_error('Invalid enrollment status rejected', $q$
